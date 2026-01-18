@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Tabela FIPE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Consulta Tabela FIPE</h1>
+            <p class="subtitle">Consulte o preço de veículos conforme a tabela FIPE</p>
+        </header>
+
+        <main>
+            <!-- Seleção do tipo de veículo -->
+            <div class="form-group">
+                <label for="vehicleType">Tipo de Veículo:</label>
+                <select id="vehicleType" class="form-control">
+                    <option value="">Selecione...</option>
+                    <option value="cars">Carros</option>
+                    <option value="motorcycles">Motos</option>
+                    <option value="trucks">Caminhões</option>
+                </select>
+            </div>
+
+            <!-- Seleção da marca -->
+            <div class="form-group">
+                <label for="brand">Marca:</label>
+                <select id="brand" class="form-control" disabled>
+                    <option value="">Selecione o tipo de veículo primeiro</option>
+                </select>
+            </div>
+
+            <!-- Seleção do modelo -->
+            <div class="form-group">
+                <label for="model">Modelo:</label>
+                <select id="model" class="form-control" disabled>
+                    <option value="">Selecione a marca primeiro</option>
+                </select>
+            </div>
+
+            <!-- Seleção do ano -->
+            <div class="form-group">
+                <label for="year">Ano:</label>
+                <select id="year" class="form-control" disabled>
+                    <option value="">Selecione o modelo primeiro</option>
+                </select>
+            </div>
+
+            <!-- Botão de consulta -->
+            <button id="consultBtn" class="btn-primary" disabled>Consultar Preço</button>
+
+            <!-- Loading -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Carregando...</p>
+            </div>
+
+            <!-- Resultado -->
+            <div id="result" class="result hidden">
+                <h2>Resultado da Consulta</h2>
+                <div class="result-card">
+                    <div class="result-item">
+                        <span class="label">Marca:</span>
+                        <span id="resultBrand" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Modelo:</span>
+                        <span id="resultModel" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Ano:</span>
+                        <span id="resultYear" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Combustível:</span>
+                        <span id="resultFuel" class="value"></span>
+                    </div>
+                    <div class="result-item price">
+                        <span class="label">Preço FIPE:</span>
+                        <span id="resultPrice" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Código FIPE:</span>
+                        <span id="resultCode" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Mês de Referência:</span>
+                        <span id="resultReference" class="value"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Erro -->
+            <div id="error" class="error hidden">
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Dados fornecidos pela API FIPE v2 | <a href="https://deividfortuna.github.io/fipe/v2/" target="_blank">Documentação</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
